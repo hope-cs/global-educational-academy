@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Global Educational Academy — Rawalpindi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy:    #0d1b2a;
+    --navy2:   #162535;
+    --blue:    #1a6eb5;
+    --blue-lt: #d6eaf8;
+    --gold:    #e8a020;
+    --gold-lt: #fef4e0;
+    --white:   #ffffff;
+    --off:     #f4f7fb;
+    --text:    #1a2a3a;
+    --muted:   #5a7a9a;
+    --light:   #8aaccc;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(13,27,42,0.97);
+    backdrop-filter: blur(10px);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--white);
+    letter-spacing: 0.5px;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-tag {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--light);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 60px 80px;
+  }
+
+  /* Background pattern */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(26,110,181,0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(232,160,32,0.08) 0%, transparent 40%);
+  }
+
+  /* Large bg text */
+  .hero-bg-text {
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(120px, 18vw, 260px);
+    font-weight: 900;
+    color: rgba(26,110,181,0.06);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(232,160,32,0.12);
+    border: 1px solid rgba(232,160,32,0.3);
+    padding: 8px 18px;
+    border-radius: 2px;
+    margin-bottom: 32px;
+  }
+
+  .badge-dot {
+    width: 7px; height: 7px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .badge-text {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 12px;
+  }
+
+  .hero-title .accent {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+    color: var(--light);
+    margin-bottom: 48px;
+    letter-spacing: 1px;
+    font-weight: 300;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: #7a9cbf;
+    line-height: 1.9;
+    max-width: 520px;
+    margin-bottom: 56px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+  }
+
+  .h-stat {}
+
+  .h-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .h-stat-num span { color: var(--gold); font-size: 28px; }
+
+  .h-stat-label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hero-line {
+    position: absolute;
+    bottom: 0; left: 60px;
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--blue));
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    background: var(--blue);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-track {
+    display: inline-flex;
+    gap: 0;
+    animation: marquee 20s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 32px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+  }
+
+  .marquee-item::after {
+    content: '✦';
+    color: var(--gold);
+    font-size: 10px;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    padding: 100px 60px;
+    background: var(--white);
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-left { position: relative; }
+
+  .about-img-box {
+    background: var(--navy);
+    aspect-ratio: 4/5;
+    position: relative;
+    overflow: hidden;
+    max-width: 420px;
+  }
+
+  .about-img-inner {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--navy2) 0%, #1a3a5c 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .about-icon {
+    font-size: 64px;
+    opacity: 0.6;
+  }
+
+  .about-img-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-style: italic;
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 0 32px;
+    line-height: 1.3;
+  }
+
+  .about-corner {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 120px;
+    height: 120px;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .corner-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .corner-label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--navy);
+    font-weight: 600;
+    text-align: center;
+    padding: 0 8px;
+  }
+
+  .about-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--blue);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .about-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 3vw, 44px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+
+  .about-heading em {
+    font-style: italic;
+    color: var(--blue);
+  }
+
+  .about-body p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 20px;
+  }
+
+  .quote-strip {
+    margin: 28px 0;
+    padding: 20px 24px;
+    background: var(--gold-lt);
+    border-left: 4px solid var(--gold);
+  }
+
+  .quote-strip p {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.5;
+    margin: 0 !important;
+  }
+
+  /* ── SUBJECTS ── */
+  .subjects {
+    background: var(--off);
+    padding: 100px 60px;
+  }
+
+  .section-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 60px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--blue);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .section-heading em { font-style: italic; color: var(--blue); }
+
+  .subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+  }
+
+  .subject-card {
+    background: var(--white);
+    padding: 36px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .subject-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--blue);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .subject-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(13,27,42,0.1);
+  }
+
+  .subject-card:hover::before { transform: scaleX(1); }
+
+  .subject-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+  }
+
+  .subject-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .subject-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .subject-level {
+    margin-top: 14px;
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--blue);
+    border: 1px solid var(--blue-lt);
+    padding: 3px 10px;
+    background: var(--blue-lt);
+  }
+
+  /* ── WHY ── */
+  .why {
+    background: var(--navy);
+    padding: 100px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 70% 50%, rgba(26,110,181,0.12) 0%, transparent 60%);
+  }
+
+  .why .section-label { color: var(--gold); }
+  .why .section-heading { color: var(--white); }
+  .why .section-heading em { color: var(--gold); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 60px;
+    position: relative;
+  }
+
+  .why-card {
+    padding: 40px 32px;
+    border: 1px solid rgba(26,110,181,0.2);
+    position: relative;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .why-card:hover {
+    border-color: rgba(232,160,32,0.4);
+    background: rgba(26,110,181,0.05);
+  }
+
+  .why-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 900;
+    color: rgba(26,110,181,0.15);
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+
+  .why-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .why-text {
+    font-size: 14px;
+    color: var(--light);
+    line-height: 1.8;
+  }
+
+  /* ── LEVELS ── */
+  .levels {
+    padding: 100px 60px;
+    background: var(--white);
+  }
+
+  .levels-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-top: 60px;
+  }
+
+  .level-item {
+    text-align: center;
+    padding: 40px 16px;
+    background: var(--off);
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s;
+  }
+
+  .level-item:hover {
+    border-bottom-color: var(--blue);
+    background: var(--blue-lt);
+  }
+
+  .level-icon { font-size: 36px; margin-bottom: 14px; }
+
+  .level-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .level-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--off);
+    padding: 100px 60px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .contact-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 3.5vw, 52px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .contact-heading em { font-style: italic; color: var(--blue); }
+
+  .contact-sub {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 48px;
+    line-height: 1.7;
+  }
+
+  .contact-items { display: flex; flex-direction: column; gap: 24px; }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .c-icon {
+    width: 44px; height: 44px;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .c-detail strong {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text);
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .c-detail span { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+  .contact-cta {
+    background: var(--navy);
+    padding: 48px 40px;
+    text-align: center;
+  }
+
+  .cta-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-bottom: 12px;
+  }
+
+  .cta-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .cta-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .cta-btn:hover { opacity: 0.85; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(26,110,181,0.2);
+    padding: 36px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--white);
+  }
+
+  .footer-logo span { color: var(--gold); font-style: italic; }
+
+  .footer-note { font-size: 12px; color: var(--muted); }
+
+  .footer-loc {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .subjects-grid { grid-template-columns: repeat(2, 1fr); }
+    .levels-grid { grid-template-columns: repeat(3, 1fr); }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .hero, .about, .subjects, .why, .levels, .contact { padding: 80px 24px; }
+    .hero { padding-top: 100px; }
+    .hero-stats { gap: 28px; flex-wrap: wrap; }
+    .about, .contact { grid-template-columns: 1fr; gap: 48px; }
+    .about-img-box { max-width: 100%; aspect-ratio: 16/9; }
+    .about-corner { bottom: -16px; right: -8px; width: 96px; height: 96px; }
+    .subjects-grid, .why-grid { grid-template-columns: 1fr; }
+    .levels-grid { grid-template-columns: repeat(2, 1fr); }
+    .section-top { flex-direction: column; align-items: flex-start; gap: 16px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; padding: 28px 24px; }
+  }
+
+  /* ── ENTRANCE ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.25s; }
+  .delay-3 { animation-delay: 0.4s; }
+  .delay-4 { animation-delay: 0.55s; }
+  .delay-5 { animation-delay: 0.7s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Global <span>Educational</span> Academy</div>
+  <div class="nav-tag">Rawalpindi, Pakistan</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">GEA</div>
+  <div class="hero-content">
+    <div class="hero-badge fade-up delay-1">
+      <div class="badge-dot"></div>
+      <span class="badge-text">Rawalpindi's Trusted Academy</span>
+    </div>
+    <h1 class="hero-title fade-up delay-2">
+      Building<br><span class="accent">Bright</span><br>Futures
+    </h1>
+    <p class="hero-subtitle fade-up delay-3">Global Educational Academy — Rawalpindi</p>
+    <p class="hero-desc fade-up delay-4">
+      From Matric to Entry Test preparation, we provide quality education with experienced teachers, a structured environment, and a proven track record of results that students and parents trust.
+    </p>
+    <div class="hero-stats fade-up delay-5">
+      <div class="h-stat">
+        <div class="h-stat-num">10<span>+</span></div>
+        <div class="h-stat-label">Years of Teaching</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-num">500<span>+</span></div>
+        <div class="h-stat-label">Students Taught</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-num">95<span>%</span></div>
+        <div class="h-stat-label">Pass Rate</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-line"></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Matric Preparation</span>
+    <span class="marquee-item">FSC / ICS</span>
+    <span class="marquee-item">Entry Test Prep</span>
+    <span class="marquee-item">O / A Levels</span>
+    <span class="marquee-item">Home Tuition</span>
+    <span class="marquee-item">Online Classes</span>
+    <span class="marquee-item">Experienced Faculty</span>
+    <span class="marquee-item">Small Batch Sizes</span>
+    <span class="marquee-item">Matric Preparation</span>
+    <span class="marquee-item">FSC / ICS</span>
+    <span class="marquee-item">Entry Test Prep</span>
+    <span class="marquee-item">O / A Levels</span>
+    <span class="marquee-item">Home Tuition</span>
+    <span class="marquee-item">Online Classes</span>
+    <span class="marquee-item">Experienced Faculty</span>
+    <span class="marquee-item">Small Batch Sizes</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-left">
+    <div class="about-img-box">
+      <div class="about-img-inner">
+        <div class="about-icon">🎓</div>
+        <div class="about-img-label">Education is the most powerful tool you can use</div>
+      </div>
+    </div>
+    <div class="about-corner">
+      <div class="corner-num">63+</div>
+      <div class="corner-label">Happy Reviews</div>
+    </div>
+  </div>
+  <div class="about-body">
+    <p class="about-label">Our Story</p>
+    <h2 class="about-heading">More than a classroom —<br>a <em>launchpad</em></h2>
+    <p>Global Educational Academy was founded in Rawalpindi with one mission: to give every student the tools, guidance, and confidence they need to succeed — whether in board exams, entry tests, or life beyond the classroom.</p>
+    <p>We started small, but our commitment to quality education and personal attention quickly earned us the trust of hundreds of families across Rawalpindi. Today, we are proud to be one of the most recommended academies in the area.</p>
+    <div class="quote-strip">
+      <p>"Every student who walks in here is capable of excellence — our job is to show them how."</p>
+    </div>
+    <p>Our teachers are not just qualified — they are dedicated. We keep our class sizes small so that no student is left behind, and every parent stays informed about their child's progress.</p>
+  </div>
+</section>
+
+<!-- SUBJECTS -->
+<section class="subjects">
+  <div class="section-top">
+    <div>
+      <p class="section-label">What We Teach</p>
+      <h2 class="section-heading">Our <em>Subjects</em></h2>
+    </div>
+  </div>
+  <div class="subjects-grid">
+    <div class="subject-card">
+      <div class="subject-icon">🔢</div>
+      <div class="subject-name">Mathematics</div>
+      <div class="subject-desc">From basic arithmetic to advanced calculus — conceptual clarity with regular practice.</div>
+      <span class="subject-level">Matric · FSC · O/A Level</span>
+    </div>
+    <div class="subject-card">
+      <div class="subject-icon">⚗️</div>
+      <div class="subject-name">Physics & Chemistry</div>
+      <div class="subject-desc">Practical understanding of concepts with exam-focused problem solving techniques.</div>
+      <span class="subject-level">FSC · Entry Test</span>
+    </div>
+    <div class="subject-card">
+      <div class="subject-icon">🧬</div>
+      <div class="subject-name">Biology</div>
+      <div class="subject-desc">Comprehensive coverage for MDCAT/NUMS aspirants with diagram and MCQ practice.</div>
+      <span class="subject-level">FSC · MDCAT · NUMS</span>
+    </div>
+    <div class="subject-card">
+      <div class="subject-icon">💻</div>
+      <div class="subject-name">Computer Science</div>
+      <div class="subject-desc">Theory and practical sessions covering programming basics and exam preparation.</div>
+      <span class="subject-level">Matric · ICS</span>
+    </div>
+    <div class="subject-card">
+      <div class="subject-icon">📖</div>
+      <div class="subject-name">English</div>
+      <div class="subject-desc">Grammar, comprehension, essay writing and spoken communication skills.</div>
+      <span class="subject-level">All Levels</span>
+    </div>
+    <div class="subject-card">
+      <div class="subject-icon">🕌</div>
+      <div class="subject-name">Islamiat & Pak Studies</div>
+      <div class="subject-desc">Complete syllabus coverage with notes and past paper practice.</div>
+      <span class="subject-level">Matric · FSC</span>
+    </div>
+    <div class="subject-card">
+      <div class="subject-icon">📐</div>
+      <div class="subject-name">Statistics & Economics</div>
+      <div class="subject-desc">Analytical approach to statistics and economics for commerce students.</div>
+      <span class="subject-level">ICOM · B.Com</span>
+    </div>
+    <div class="subject-card">
+      <div class="subject-icon">🎯</div>
+      <div class="subject-name">Entry Test Preparation</div>
+      <div class="subject-desc">Dedicated MDCAT, ECAT, and NTS preparation batches with mock tests.</div>
+      <span class="subject-level">MDCAT · ECAT · NTS</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="section-top" style="position:relative;z-index:1">
+    <div>
+      <p class="section-label">Why Choose Us</p>
+      <h2 class="section-heading">What makes <em>Global</em> different</h2>
+    </div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <div class="why-title">Experienced Teachers</div>
+      <div class="why-text">All our teachers are subject specialists with years of teaching experience and a deep understanding of Pakistani board and entry test patterns.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <div class="why-title">Small Class Sizes</div>
+      <div class="why-text">We keep batches small on purpose. Every student gets personal attention, and no question goes unanswered in our classes.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <div class="why-title">Regular Tests & Feedback</div>
+      <div class="why-text">Weekly tests, monthly assessments, and regular parent updates keep students on track and parents fully informed about progress.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <div class="why-title">Affordable Fees</div>
+      <div class="why-text">Quality education should be accessible. Our fee structure is designed to be fair and transparent — no hidden charges, no surprises.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">05</div>
+      <div class="why-title">Proven Results</div>
+      <div class="why-text">Hundreds of our students have gone on to top universities, medical colleges, and engineering programs across Pakistan.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">06</div>
+      <div class="why-title">Rawalpindi Based</div>
+      <div class="why-text">Locally rooted, community trusted. We understand the needs of Rawalpindi students and tailor our approach accordingly.</div>
+    </div>
+  </div>
+</section>
+
+<!-- LEVELS -->
+<section class="levels">
+  <div class="section-top">
+    <div>
+      <p class="section-label">Who We Teach</p>
+      <h2 class="section-heading">All <em>Levels</em> Welcome</h2>
+    </div>
+  </div>
+  <div class="levels-grid">
+    <div class="level-item">
+      <div class="level-icon">📚</div>
+      <div class="level-name">Matric</div>
+      <div class="level-desc">Class 9 & 10 — Federal & Punjab Board</div>
+    </div>
+    <div class="level-item">
+      <div class="level-icon">🔬</div>
+      <div class="level-name">FSC / ICS</div>
+      <div class="level-desc">Pre-Medical, Pre-Engineering & Computer</div>
+    </div>
+    <div class="level-item">
+      <div class="level-icon">🌍</div>
+      <div class="level-name">O / A Levels</div>
+      <div class="level-desc">Cambridge curriculum — all subjects</div>
+    </div>
+    <div class="level-item">
+      <div class="level-icon">🏥</div>
+      <div class="level-name">MDCAT / NUMS</div>
+      <div class="level-desc">Medical entry test preparation</div>
+    </div>
+    <div class="level-item">
+      <div class="level-icon">⚙️</div>
+      <div class="level-name">ECAT / NTS</div>
+      <div class="level-desc">Engineering & civil service entry tests</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div>
+    <p class="about-label">Get In Touch</p>
+    <h2 class="contact-heading">Enroll your child<br>in <em>Global Academy</em></h2>
+    <p class="contact-sub">Take the first step toward your child's success. Call us today to ask about admissions, batch timings, or any questions you may have.</p>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="c-icon">📍</div>
+        <div class="c-detail">
+          <strong>Location</strong>
+          <span>Rawalpindi, Punjab, Pakistan</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">📞</div>
+        <div class="c-detail">
+          <strong>Phone</strong>
+          <span>Call us to inquire about admissions</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">🕐</div>
+        <div class="c-detail">
+          <strong>Hours</strong>
+          <span>Morning & Evening batches available</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-cta">
+    <div class="cta-label">Ready to Enroll?</div>
+    <div class="cta-text">New Admissions<br>Now Open</div>
+    <div class="cta-sub">Limited seats available per batch</div>
+    <a href="tel:+92" class="cta-btn">Call to Enroll</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Global <span>Educational</span> Academy</div>
+  <div class="footer-note">Empowering students across Rawalpindi since day one</div>
+  <div class="footer-loc">📍 Rawalpindi, Pakistan</div>
+</footer>
+
+</body>
+</html>
